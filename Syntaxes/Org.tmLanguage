@@ -459,6 +459,47 @@
 		</dict>
 		<dict>
 			<key>begin</key>
+			<string>(?i)^#\+(BEGIN_([\w-]+))(?:\s+(.*))?$</string>
+			<key>beginCaptures</key>
+			<dict>
+				<key>1</key>
+				<dict>
+					<key>name</key>
+					<string>keyword.control.block.orgmode</string>
+				</dict>
+				<key>2</key>
+				<dict>
+					<key>name</key>
+					<string>constant.other.block-name.orgmode</string>
+				</dict>
+				<key>3</key>
+				<dict>
+					<key>name</key>
+					<string>string.other.header-args.orgmode</string>
+				</dict>
+			</dict>
+			<key>end</key>
+			<string>(?i)^#\+(END_\2)$</string>
+			<key>endCaptures</key>
+			<dict>
+				<key>1</key>
+				<dict>
+					<key>name</key>
+					<string>keyword.control.block.orgmode</string>
+				</dict>
+			</dict>
+			<key>name</key>
+			<string>meta.block.special.orgmode</string>
+			<key>patterns</key>
+			<array>
+				<dict>
+					<key>include</key>
+					<string>#inline</string>
+				</dict>
+			</array>
+		</dict>
+		<dict>
+			<key>begin</key>
 			<string>#\+(OPTIONS):</string>
 			<key>beginCaptures</key>
 			<dict>

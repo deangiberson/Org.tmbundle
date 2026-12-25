@@ -24,3 +24,6 @@ quoted text
 :END:
 Some +strike+ and (*paren*) and "/quote/", then =a=!
 Math 1 + 2 + 3 and a * b * c and a_b_c stay plain.
+#+BeGiN_NoTe optional parameters
+Text with *Org markup*.
+#+EnD_NoTe

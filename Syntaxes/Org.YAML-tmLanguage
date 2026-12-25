@@ -136,6 +136,17 @@ patterns:
     '4': {name: string.other.header-args.orgmode}
   endCaptures:
     '1': {name: keyword.control.block.orgmode}
+- name: meta.block.special.orgmode
+  begin: '(?i)^#\+(BEGIN_([\w-]+))(?:\s+(.*))?$'
+  end: '(?i)^#\+(END_\2)$'
+  beginCaptures:
+    '1': {name: keyword.control.block.orgmode}
+    '2': {name: constant.other.block-name.orgmode}
+    '3': {name: string.other.header-args.orgmode}
+  endCaptures:
+    '1': {name: keyword.control.block.orgmode}
+  patterns:
+  - include: '#inline'
 - name: meta.pragma.options.orgmode
   begin: '#\+(OPTIONS):'
   end: '$'
