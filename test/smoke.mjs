@@ -47,6 +47,13 @@ const checks = [
   [25, 'paren', 'markup.bold.orgmode'],
   [25, 'quote', 'markup.italic.orgmode'],
   [25, '=a=', 'markup.raw.inline.orgmode'],
+  // Issue #9: special blocks keep Org markup in their contents.
+  [27, 'BeGiN_', 'keyword.control.block.orgmode'],
+  [27, 'NoTe', 'constant.other.block-name.orgmode'],
+  [27, 'optional parameters', 'string.other.header-args.orgmode'],
+  [28, 'Text with', 'meta.block.special.orgmode'],
+  [28, 'Org markup', 'markup.bold.orgmode'],
+  [29, 'EnD_NoTe', 'keyword.control.block.orgmode'],
 ];
 // Each check: [line number, token text, scope that must NOT be on it]
 const notChecks = [
@@ -82,8 +89,8 @@ for (const [n, text, scope] of notChecks) {
 const fold = readFileSync(new URL('Preferences/Folding.tmPreferences', root), 'utf8');
 const foldChecks = {
   foldingIndentedBlockStart: [2, 20, 21],
-  foldingStartMarker: [11, 14, 17, 22],
-  foldingStopMarker: [13, 16, 19, 24],
+  foldingStartMarker: [11, 14, 17, 22, 27],
+  foldingStopMarker: [13, 16, 19, 24, 29],
 };
 for (const [key, want] of Object.entries(foldChecks)) {
   const pat = fold.match(new RegExp(`<key>${key}</key>\\s*<string>(.*?)</string>`))[1];
